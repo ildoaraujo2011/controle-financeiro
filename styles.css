@@ -213,3 +213,26 @@ th { font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
 
 .muted { color: var(--muted); font-size: 0.85rem; }
 .hidden { display: none !important; }
+
+/* Correção do campo de data no Safari / iOS */
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  text-align: left;
+}
+
+/* Garante que o texto interno da data fique alinhado à esquerda */
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+/* Evita que o grid estique a coluna além da largura do card */
+.form-grid,
+.form-group {
+  min-width: 0;
+}
