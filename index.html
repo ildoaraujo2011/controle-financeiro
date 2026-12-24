@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controle Financeiro Familiar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Finanças <strong>Ildo &amp; Aline</strong></h1>
+      </div>
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="tab-btn" data-tab="lancamentos">Lançar Despesa</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+    <!-- PÁGINA 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="filters-bar card">
+        <div class="filter-group">
+          <label for="filterMes">Mês</label>
+          <select id="filterMes"></select>
+        </div>
+        <div class="filter-group">
+          <label for="filterAno">Ano</label>
+          <select id="filterAno"></select>
+        </div>
+        <div class="filter-group">
+          <label for="filterResponsavel">Responsável</label>
+          <select id="filterResponsavel">
+            <option value="Todos">Todos</option>
+          </select>
+        </div>
+        <button id="btnRefresh" class="btn btn-outline" type="button">Atualizar</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Receita Planejada</span>
+          <strong id="kpiReceita" class="kpi-value">R$ 0,00</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Despesas Planejadas</span>
+          <strong id="kpiDespPlan" class="kpi-value">R$ 0,00</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Realizado</span>
+          <strong id="kpiRealizado" class="kpi-value">R$ 0,00</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Saldo Disponível</span>
+          <strong id="kpiSaldo" class="kpi-value">R$ 0,00</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Execução do Orçamento</span>
+          <strong id="kpiExecucao" class="kpi-value">0%</strong>
+          <div class="progress-track">
+            <div id="kpiProgressBar" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card chart-card">
+          <h3>Planejado vs Realizado</h3>
+          <div class="chart-wrap"><canvas id="chartComparativo"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <h3>Distribuição dos Gastos</h3>
+          <div class="chart-wrap"><canvas id="chartDistribuicao"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card chart-card full-width">
+        <h3>Evolução Mensal</h3>
+        <div class="chart-wrap chart-wrap-wide"><canvas id="chartEvolucao"></canvas></div>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-header">
+          <h3>Acompanhamento Orçamentário</h3>
+          <div class="legend">
+            <span class="badge badge-ok">Dentro</span>
+            <span class="badge badge-warn">Próximo do limite</span>
+            <span class="badge badge-over">Ultrapassado</span>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th class="num">Planejado</th>
+                <th class="num">Realizado</th>
+                <th class="num">Saldo</th>
+                <th class="center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="budgetTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA 2: LANÇAMENTOS -->
+    <section id="tab-lancamentos" class="tab-panel">
+      <div class="card form-card">
+        <h2 id="formTitle">Registrar Despesa</h2>
+        <form id="expenseForm" novalidate>
+          <input type="hidden" id="expenseId" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inputData">Data *</label>
+              <input type="date" id="inputData" required />
+            </div>
+
+            <div class="form-group">
+              <label for="inputResponsavel">Responsável *</label>
+              <select id="inputResponsavel" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="inputCategoria">Categoria *</label>
+              <select id="inputCategoria" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="inputValor">Valor (R$) *</label>
+              <input type="text" id="inputValor" inputmode="numeric" placeholder="R$ 0,00" required />
+            </div>
+
+            <div class="form-group">
+              <label for="inputPagamento">Forma de Pagamento *</label>
+              <select id="inputPagamento" required></select>
+            </div>
+
+            <div class="form-group full-col">
+              <label for="inputDescricao">Descrição / Observação *</label>
+              <input type="text" id="inputDescricao" placeholder="Ex: Compras no Sonda, Uber, Almoço..." required />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btnSalvar" class="btn btn-primary">Salvar Lançamento</button>
+            <button type="button" id="btnLimpar" class="btn btn-outline">Limpar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-header">
+          <h3>Histórico de Lançamentos</h3>
+          <span id="historyCount" class="muted">0 registros</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Responsável</th>
+                <th>Categoria</th>
+                <th>Descrição</th>
+                <th>Pag.</th>
+                <th class="num">Valor</th>
+                <th class="center">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="alert"></div>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
