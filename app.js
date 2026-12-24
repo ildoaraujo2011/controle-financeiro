@@ -36,6 +36,20 @@ function initFilters() {
   ['filterMes', 'filterAno', 'filterResponsavel'].forEach(id => {
     document.getElementById(id).addEventListener('change', renderDashboard);
   });
+  const hMes = document.getElementById('historyFilterMes');
+  const hAno = document.getElementById('historyFilterAno');
+  
+  if (hMes && hAno) {
+    hMes.innerHTML = '<option value="Todos">Todos os meses</option>' +
+      MONTHS.map((m, i) => `<option value="${i + 1}" ${i === now.getMonth() ? 'selected' : ''}>${m}</option>`).join('');
+  
+    hAno.innerHTML = '<option value="Todos">Todos os anos</option>' +
+      [2025, 2026, 2027].map(y => `<option value="${y}" ${y === now.getFullYear() ? 'selected' : ''}>${y}</option>`).join('');
+  
+    hMes.addEventListener('change', renderHistory);
+    hAno.addEventListener('change', renderHistory);
+  }
+  
   document.getElementById('btnRefresh').addEventListener('click', loadData);
 }
 
