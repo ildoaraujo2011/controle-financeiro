@@ -166,7 +166,15 @@
       <div class="card table-card">
         <div class="table-header">
           <h3>Histórico de Lançamentos</h3>
-          <span id="historyCount" class="muted">0 registros</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <select id="historyFilterMes" style="width: auto; padding: 6px 10px; font-size: 0.85rem;">
+              <option value="Todos">Todos os meses</option>
+            </select>
+            <select id="historyFilterAno" style="width: auto; padding: 6px 10px; font-size: 0.85rem;">
+              <option value="Todos">Todos os anos</option>
+            </select>
+            <span id="historyCount" class="muted">0 registros</span>
+          </div>
         </div>
         <div class="table-responsive">
           <table>
