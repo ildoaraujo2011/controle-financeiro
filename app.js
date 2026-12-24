@@ -182,11 +182,22 @@ function renderCharts(rows, ano, resp) {
 }
 
 function renderHistory() {
-  const list = [...state.data.gastos].sort((a, b) => b.data.localeCompare(a.data));
+  const list = [...state.data.gastos].sort((a, b) => {
+    // 1. Ordena pela data da despesa (mais recente primeiro)
+    const timeA = new Date(`${a.data}T00:00:00`).getTime() || 0;
+    const timeB = new Date(`${b.data}T00:00:00`).getTime() || 0;
+    if (timeB !== timeA) return timeB - timeA;
+
+    // 2. Desempate para gastos do mesmo dia: último registro lançado primeiro
+    const regA = a.dataRegistro ? new Date(a.dataRegistro).getTime() : 0;
+    const regB = b.dataRegistro ? new Date(b.dataRegistro).getTime() : 0;
+    return regB - regA;
+  });
+
   document.getElementById('historyCount').textContent = `${list.length} registros`;
   document.getElementById('historyTableBody').innerHTML = list.map(g => `
     <tr>
-      <td>${g.data.split('-').reverse().join('/')}</td>
+      <td>${g.data ? g.data.split('-').reverse().join('/') : ''}</td>
       <td>${g.responsavel}</td>
       <td>${g.categoria}</td>
       <td>${g.descricao}</td>
