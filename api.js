@@ -3,7 +3,7 @@
  * Não armazena credenciais ou tokens sensíveis no front-end.
  * Se API_URL estiver vazio, opera em Modo Demonstração usando localStorage com dados baseados no Budget_v2.
  */
-const API_URL = 'https://script.google.com/macros/s/AKfycbz2kuQAKmwm1woxhONJraX3VMrOFKYShEHavbieWz_o6QTB_d34hHxMNy7Of6WqAClFyg/exec'; // Cole aqui a URL do seu Web App do Google Apps Script
+const API_URL = 'https://script.google.com/macros/s/AKfycbxCIbnvARYpnVfyml6s4pz8zXp2SweqbcLymGV2KFx9fePNqJdGQkZIIGF5ZSAhq-nMjQ/exec'; // Cole aqui a URL do seu Web App do Google Apps Script
 
 const DEMO_STORAGE_KEY = 'budget_v2_demo_data';
 
