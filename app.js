@@ -196,17 +196,26 @@ function renderCharts(rows, ano, resp) {
 }
 
 function renderHistory() {
-  const list = [...state.data.gastos].sort((a, b) => {
-    // 1. Ordena pela data da despesa (mais recente primeiro)
-    const timeA = new Date(`${a.data}T00:00:00`).getTime() || 0;
-    const timeB = new Date(`${b.data}T00:00:00`).getTime() || 0;
-    if (timeB !== timeA) return timeB - timeA;
+  const mesSel = document.getElementById('historyFilterMes')?.value || 'Todos';
+  const anoSel = document.getElementById('historyFilterAno')?.value || 'Todos';
 
-    // 2. Desempate para gastos do mesmo dia: último registro lançado primeiro
-    const regA = a.dataRegistro ? new Date(a.dataRegistro).getTime() : 0;
-    const regB = b.dataRegistro ? new Date(b.dataRegistro).getTime() : 0;
-    return regB - regA;
-  });
+  const list = [...state.data.gastos]
+    .filter(g => {
+      if (!g.data) return false;
+      const [y, m] = g.data.split('-').map(Number);
+      const matchMes = mesSel === 'Todos' || m === Number(mesSel);
+      const matchAno = anoSel === 'Todos' || y === Number(anoSel);
+      return matchMes && matchAno;
+    })
+    .sort((a, b) => {
+      const timeA = new Date(`${a.data}T00:00:00`).getTime() || 0;
+      const timeB = new Date(`${b.data}T00:00:00`).getTime() || 0;
+      if (timeB !== timeA) return timeB - timeA;
+
+      const regA = a.dataRegistro ? new Date(a.dataRegistro).getTime() : 0;
+      const regB = b.dataRegistro ? new Date(b.dataRegistro).getTime() : 0;
+      return regB - regA;
+    });
 
   document.getElementById('historyCount').textContent = `${list.length} registros`;
   document.getElementById('historyTableBody').innerHTML = list.map(g => `
