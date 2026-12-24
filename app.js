@@ -160,14 +160,34 @@ function renderCharts(rows, ano, resp) {
   });
 
   const nonZero = rows.filter(r => r.real > 0);
-  state.charts.distribuicao = new Chart(document.getElementById('chartDistribuicao'), {
-    type: 'doughnut',
-    data: {
-      labels: nonZero.map(r => r.categoria),
-      datasets: [{ data: nonZero.map(r => r.real), backgroundColor: ['#0f766e', '#16a34a', '#2563eb', '#d97706', '#dc2626', '#7c3aed', '#64748b'] }]
-    },
-    options: { responsive: true, maintainAspectRatio: false }
-  });
+    state.charts.distribuicao = new Chart(document.getElementById('chartDistribuicao'), {
+      type: 'doughnut',
+      data: {
+        labels: nonZero.map(r => r.categoria),
+        datasets: [{
+          data: nonZero.map(r => r.real),
+          backgroundColor: [
+            '#0f766e', '#16a34a', '#2563eb', '#d97706', '#dc2626',
+            '#7c3aed', '#64748b', '#0891b2', '#db2777', '#ca8a04'
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'right', // Move a legenda para a lateral direita
+            align: 'center',
+            labels: {
+              boxWidth: 14,
+              padding: 12,
+              usePointStyle: true // Deixa o ícone da legenda circular (opcional)
+            }
+          }
+        }
+      }
+    });
 
   const planRenda = state.data.planejamento.find(p => p.categoria === 'Renda');
   const receitas = MONTHS.map((_, i) => planRenda ? (planRenda.meses[i + 1] || 0) : 0);
