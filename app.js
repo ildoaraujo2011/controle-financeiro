@@ -61,6 +61,11 @@ function populateDynamicSelects() {
   fResp.innerHTML = '<option value="Todos">Todos</option>' + responsaveis.map(r => `<option value="${r}">${r}</option>`).join('');
   fResp.value = currentResp;
 
+  const fPag = document.getElementById('filterPagamento');
+  const currentPag = fPag.value || 'Todos';
+  fPag.innerHTML = '<option value="Todos">Todos</option>' + formasPagamento.map(p => `<option value="${p}">${p}</option>`).join('');
+  fPag.value = currentPag;
+
   document.getElementById('inputResponsavel').innerHTML = responsaveis.map(r => `<option value="${r}">${r}</option>`).join('');
   document.getElementById('inputCategoria').innerHTML = categorias.map(c => `<option value="${c}">${c}</option>`).join('');
   document.getElementById('inputPagamento').innerHTML = formasPagamento.map(p => `<option value="${p}">${p}</option>`).join('');
@@ -90,12 +95,14 @@ function renderDashboard() {
   const ano = Number(document.getElementById('filterAno').value);
   const resp = document.getElementById('filterResponsavel').value;
   const alerta = state.data.config.alertaPercentual || 85;
-
+  const pag = document.getElementById('filterPagamento').value;
+  
   const gastosFiltrados = state.data.gastos.filter(g => {
     const [y, m] = g.data.split('-').map(Number);
     const matchPeriodo = y === ano && m === mes;
     const matchResp = resp === 'Todos' || g.responsavel === resp;
-    return matchPeriodo && matchResp;
+    const matchPag = pag === 'Todos' || g.formaPagamento === pag;
+    return matchPeriodo && matchResp && matchPag;
   });
 
   const planRenda = state.data.planejamento.find(p => p.categoria === 'Renda');
@@ -142,10 +149,10 @@ function renderDashboard() {
     </tr>
   `).join('');
 
-  renderCharts(rows, ano, resp);
+renderCharts(rows, ano, resp, pag);
 }
 
-function renderCharts(rows, ano, resp) {
+function renderCharts(rows, ano, resp, pag) {
   Object.values(state.charts).forEach(c => c && c.destroy());
 
   state.charts.comparativo = new Chart(document.getElementById('chartComparativo'), {
@@ -193,13 +200,15 @@ function renderCharts(rows, ano, resp) {
   const planRenda = state.data.planejamento.find(p => p.categoria === 'Renda');
   const receitas = MONTHS.map((_, i) => planRenda ? (planRenda.meses[i + 1] || 0) : 0);
   const despesas = MONTHS.map((_, i) =>
-    state.data.gastos
-      .filter(g => {
-        const [y, m] = g.data.split('-').map(Number);
-        return y === ano && m === (i + 1) && (resp === 'Todos' || g.responsavel === resp);
-      })
-      .reduce((s, g) => s + Number(g.valor), 0)
-  );
+      state.data.gastos
+        .filter(g => {
+          const [y, m] = g.data.split('-').map(Number);
+          return y === ano && m === (i + 1)
+            && (resp === 'Todos' || g.responsavel === resp)
+            && (pag === 'Todos' || g.formaPagamento === pag);
+        })
+        .reduce((s, g) => s + Number(g.valor), 0)
+    );
   const saldos = receitas.map((r, i) => r - despesas[i]);
 
   state.charts.evolucao = new Chart(document.getElementById('chartEvolucao'), {
