@@ -33,9 +33,10 @@ function initFilters() {
   selMes.innerHTML = MONTHS.map((m, i) => `<option value="${i + 1}" ${i === now.getMonth() ? 'selected' : ''}>${m}</option>`).join('');
   selAno.innerHTML = [2025, 2026, 2027].map(y => `<option value="${y}" ${y === now.getFullYear() ? 'selected' : ''}>${y}</option>`).join('');
 
-  ['filterMes', 'filterAno', 'filterResponsavel'].forEach(id => {
+  ['filterMes', 'filterAno', 'filterResponsavel', 'filterPagamento'].forEach(id => {
     document.getElementById(id).addEventListener('change', renderDashboard);
   });
+  
   const hMes = document.getElementById('historyFilterMes');
   const hAno = document.getElementById('historyFilterAno');
   
