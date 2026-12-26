@@ -218,7 +218,12 @@ renderCharts(rows, ano, resp, pag);
 }
 
 function renderCharts(rows, ano, resp, pag) {
-  Object.values(state.charts).forEach(c => c && c.destroy());
+  ['comparativo', 'distribuicao', 'evolucao'].forEach(k => {
+    if (state.charts[k]) {
+      state.charts[k].destroy();
+      state.charts[k] = null;
+    }
+  });
 
   state.charts.comparativo = new Chart(document.getElementById('chartComparativo'), {
     type: 'bar',
