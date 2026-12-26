@@ -174,6 +174,46 @@ function renderDashboard() {
     </tr>
   `).join('');
 
+  const mesLabel = MONTHS[mes - 1] || '';
+  const periodText = `${mesLabel}/${ano}`;
+  const pill = document.getElementById('summaryPeriodPill');
+  const badge = document.getElementById('filterBadge');
+  if (pill) pill.textContent = periodText;
+  if (badge) {
+    const extra = [
+      resp !== 'Todos' ? resp : null,
+      pag !== 'Todos' ? pag : null
+    ].filter(Boolean);
+    badge.textContent = extra.length ? `${periodText} · ${extra.join(', ')}` : periodText;
+  }
+  
+  const donutCanvas = document.getElementById('chartResumoDonut');
+  if (donutCanvas) {
+    if (state.charts.resumoDonut) state.charts.resumoDonut.destroy();
+  
+    const gastoNoOrcamento = Math.min(totalRealizado, despPlanejada || totalRealizado);
+    const restanteNoOrcamento = Math.max((despPlanejada || 0) - totalRealizado, 0);
+    const corExecucao = execucao > 100 ? '#dc2626' : execucao >= alerta ? '#d97706' : '#16a34a';
+  
+    state.charts.resumoDonut = new Chart(donutCanvas, {
+      type: 'doughnut',
+      data: {
+        labels: ['Despesas', 'Disponível'],
+        datasets: [{
+          data: despPlanejada > 0 ? [gastoNoOrcamento, restanteNoOrcamento] : [totalRealizado, 0],
+          backgroundColor: [corExecucao, '#e2e8f0'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '74%',
+        plugins: { legend: { display: false }, tooltip: { enabled: true } }
+      }
+    });
+  }
+
 renderCharts(rows, ano, resp, pag);
 }
 
