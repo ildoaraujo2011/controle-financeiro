@@ -366,32 +366,31 @@ input[type="date"]::-webkit-date-and-time-value {
 
 .donut-wrap {
   position: relative;
-  width: 210px;
-  height: 118px;
+  width: min(300px, 100%);
+  height: 175px;
   margin: 0 auto;
 }
 
 .donut-center {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding-bottom: 6px;
   pointer-events: none;
   text-align: center;
 }
 
 .donut-center strong {
-  font-size: 1.35rem;
-  line-height: 1.1;
-  color: #0f172a;
+  font-size: 1.65rem;
+  line-height: 1.05;
 }
 
 .donut-center span {
-  font-size: 0.72rem;
-  color: #64748b;
+  font-size: 0.82rem;
 }
 
 .summary-metrics {
@@ -462,6 +461,7 @@ input[type="date"]::-webkit-date-and-time-value {
   .summary-body {
     grid-template-columns: 1fr;
     justify-items: center;
+    gap: 12px;
   }
 
   .summary-metrics {
@@ -514,6 +514,12 @@ input[type="date"]::-webkit-date-and-time-value {
     padding: 8px 6px;
     font-size: 0.78rem;
     white-space: nowrap;
+  }
+
+  .donut-wrap {
+    width: 100%;
+    max-width: 320px;
+    height: 185px;
   }
 
   #budgetTable thead th {
