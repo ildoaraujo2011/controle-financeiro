@@ -2,7 +2,7 @@ const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', '
 const state = {
   data: null,
   isSaving: false,
-  charts: { comparativo: null, distribuicao: null, evolucao: null }
+  charts: { comparativo: null, distribuicao: null, evolucao: null, resumoDonut: null }
 };
 
 const fmtBRL = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(v) || 0);
@@ -23,6 +23,31 @@ function initTabs() {
       btn.classList.add('active');
       document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
     });
+  });
+}
+
+function initFilterPopover() {
+  const btn = document.getElementById('btnToggleFilters');
+  const popover = document.getElementById('filtersPopover');
+  if (!btn || !popover) return;
+
+  const close = () => {
+    popover.classList.add('hidden');
+    btn.setAttribute('aria-expanded', 'false');
+  };
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isHidden = popover.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!isHidden));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!popover.contains(e.target) && e.target !== btn) close();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
   });
 }
 
@@ -344,6 +369,7 @@ function initForm() {
 }
 
 initTabs();
+initFilterPopover();
 initFilters();
 initForm();
 loadData();
