@@ -15,7 +15,7 @@
   --radius: 14px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
@@ -146,7 +146,14 @@ input:focus, select:focus { outline: 2px solid #99f6e4; border-color: var(--prim
 }
 
 .legend { display: flex; gap: 6px; flex-wrap: wrap; }
-.table-responsive { overflow-x: auto; }
+
+/* Contêiner de rolagem horizontal da tabela */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
 table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 540px; }
 th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
 th { font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
@@ -460,26 +467,64 @@ input[type="date"]::-webkit-date-and-time-value {
     width: 100%;
   }
 
-  #budgetTable,
-  .budget-table {
+  /* Tabela com largura mínima para permitir rolagem quando necessário */
+  #budgetTable {
     width: 100%;
-    table-layout: fixed;
-    font-size: 0.68rem;
+    min-width: 520px;
+    border-collapse: separate;
+    border-spacing: 0;
   }
 
-  #budgetTable th,
-  #budgetTable td,
-  .budget-table th,
-  .budget-table td {
-    padding: 6px 3px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  /* 1ª coluna fixa (cabeçalho e células) */
+  #budgetTable th:first-child,
+  #budgetTable td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #ffffff; /* precisa de fundo sólido para não vazar o texto ao rolar */
+    min-width: 110px;
+    max-width: 140px;
+    box-shadow: 2px 0 6px rgba(15, 23, 42, 0.08);
+  }
+
+  /* Cabeçalho fixo fica acima das células ao rolar */
+  #budgetTable thead th:first-child {
+    z-index: 3;
+    background: #f8fafc;
   }
 
   #budgetTable .badge,
   .budget-table .badge {
     font-size: 0.6rem;
     padding: 2px 4px;
+  }
+}
+
+.donut-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  #budgetTable th,
+  #budgetTable td {
+    background: var(--surface);
+    padding: 8px 6px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  #budgetTable thead th {
+    background: #f8fafc;
+  }
+
+  #budgetTable th:first-child,
+  #budgetTable td:first-child {
+    background: var(--surface);
+  }
+
+  #budgetTable thead th:first-child {
+    background: #f8fafc;
   }
 }
