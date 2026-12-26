@@ -13,49 +13,113 @@
   <link rel="icon" type="image/png" href="icon.png" />
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <h1>Finanças <strong>Ildo &amp; Aline</strong></h1>
-      </div>
-      <nav class="nav-tabs" aria-label="Navegação principal">
-        <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
-        <button class="tab-btn" data-tab="lancamentos">Lançar Despesa</button>
-      </nav>
-    </div>
+    
   </header>
+  <header class="app-header">
+  <div class="brand-row">
+    <span class="dot"></span>
+    <strong>Finanças Ildo & Aline</strong>
+  </div>
+  <nav class="tabs-nav" aria-label="Navegação principal">
+    <button class="tab-btn active" data-tab="dashboard" type="button">Dashboard</button>
+    <button class="tab-btn" data-tab="lancamentos" type="button">Lançar Despesa</button>
+  </nav>
+</header>
 
   <main class="container">
     <div id="statusBanner" class="status-banner hidden" role="status"></div>
 
     <!-- PÁGINA 1: DASHBOARD -->
-    <section id="tab-dashboard" class="tab-panel active">
-    <div class="filters-bar card">
-      <div class="filter-group">
-        <label for="filterMes">Mês</label>
-        <select id="filterMes"></select>
+<section id="tab-dashboard" class="tab-panel active">
+  <!-- Barra compacta + menu suspenso de filtros -->
+  <div class="dashboard-toolbar">
+    <div class="filter-dropdown-wrap">
+      <button id="btnToggleFilters" class="btn btn-outline filter-trigger" type="button" aria-expanded="false" aria-controls="filtersPopover">
+        <span>Filtros</span>
+        <span id="filterBadge" class="filter-badge">Dez/2026</span>
+      </button>
+
+      <div id="filtersPopover" class="filters-popover card hidden" role="region" aria-label="Filtros do Dashboard">
+        <div class="filter-group">
+          <label for="filterMes">Mês</label>
+          <select id="filterMes"></select>
+        </div>
+        <div class="filter-group">
+          <label for="filterAno">Ano</label>
+          <select id="filterAno"></select>
+        </div>
+        <div class="filter-group">
+          <label for="filterResponsavel">Responsável</label>
+          <select id="filterResponsavel">
+            <option value="Todos">Todos</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterPagamento">Forma de Pagamento</label>
+          <select id="filterPagamento">
+            <option value="Todos">Todos</option>
+          </select>
+        </div>
+        <button id="btnRefresh" class="btn btn-outline" type="button">Atualizar</button>
       </div>
-      <div class="filter-group">
-        <label for="filterAno">Ano</label>
-        <select id="filterAno"></select>
+    </div>
+  </div>
+
+  <div class="summary-card card">
+    <div class="summary-header">
+      <div class="summary-title">
+        <span class="summary-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2>Resumo Mensal</h2>
       </div>
-      <div class="filter-group">
-        <label for="filterResponsavel">Responsável</label>
-        <select id="filterResponsavel">
-          <option value="Todos">Todos</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label for="filterPagamento">Forma de Pagamento</label>
-        <select id="filterPagamento">
-          <option value="Todos">Todos</option>
-        </select>
-      </div>
-      <button id="btnRefresh" class="btn btn-outline" type="button">Atualizar</button>
+      <span id="summaryPeriodPill" class="period-pill">Dez/2026</span>
     </div>
 
-      <div class="kpi-grid">
+    <div class="summary-body">
+      <div class="donut-wrap">
+        <canvas id="chartResumoDonut"></canvas>
+        <div class="donut-center">
+          <strong id="kpiExecucao">0%</strong>
+          <span>do orçamento</span>
+        </div>
+      </div>
+
+      <div class="summary-metrics">
+        <div class="metric-row">
+          <span class="metric-dot dot-spend"></span>
+          <div>
+            <small>Despesas</small>
+            <strong id="kpiRealizado">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <div class="metric-row">
+          <span class="metric-dot dot-avail"></span>
+          <div>
+            <small>Disponível</small>
+            <strong id="kpiSaldo" class="kpi-value">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <hr class="summary-divider" />
+
+        <div class="metric-total">
+          <small>Orçamento Total</small>
+          <strong id="kpiDespPlan">R$ 0,00</strong>
+        </div>
+
+        <div class="metric-meta">
+          <span>Receita planejada: <strong id="kpiReceita">R$ 0,00</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mantém referência para compatibilidade visual/JS -->
+    <div class="sr-progress-track" aria-hidden="true">
+      <div id="kpiProgressBar" class="sr-progress-fill"></div>
+    </div>
+  </div>
+  
+      <!-- <div class="kpi-grid">
         <div class="kpi-card">
           <span class="kpi-label">Receita Planejada</span>
           <strong id="kpiReceita" class="kpi-value">R$ 0,00</strong>
@@ -79,7 +143,7 @@
             <div id="kpiProgressBar" class="progress-fill"></div>
           </div>
         </div>
-      </div>
+      </div> -->
 
       <div class="charts-grid">
         <div class="card chart-card">
