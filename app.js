@@ -208,8 +208,17 @@ function renderDashboard() {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        cutout: '74%',
-        plugins: { legend: { display: false }, tooltip: { enabled: true } }
+        rotation: -90,
+        circumference: 180,
+        cutout: '76%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.label}: ${fmtBRL(ctx.raw)}`
+            }
+          }
+        }
       }
     });
   }
